@@ -13,17 +13,23 @@ import java.util.TreeSet;
 public class Main {
     public static void main(String[] args) {
         List<String> listaDeLinhas = LeitorArquivo.lerArquivo("src/main/resources/teste.txt");
-        StringBuilder sb = new StringBuilder();
 
         List<String> listaDePalavras = new ArrayList<>();
         Stack<TreeSet<String>> pilha = new Stack<>();
 
         for (String linha : listaDeLinhas){
             listaDePalavras = ProcessadorLinha.extrairPalavras(linha);
-            pilha.add(GeradorArvore.construirArvore(listaDePalavras));
+            TreeSet<String> arvore = GeradorArvore.construirArvore(listaDePalavras);
+            pilha.add(arvore);
         }
-//        System.out.println(stringToSHA1(stringToSHA1(stringToSHA1("amo") + stringToSHA1("disciplina")) + (stringToSHA1(stringToSHA1("Eu") + stringToSHA1("muito")) + stringToSHA1("essa"))));
-        pilha.forEach(arvore -> sb.append(CalculadoraMerkle.geraHashArvore(arvore)).append("\n"));
+
+        StringBuilder sb = new StringBuilder();
+
+        while (!pilha.isEmpty()) {
+            TreeSet<String> arvoreDoTopo = pilha.pop();
+            String hashGerado = CalculadoraMerkle.geraHashArvore(arvoreDoTopo);
+            sb.append(hashGerado).append("\n");
+        }
 
         System.out.println(sb.toString());
     }

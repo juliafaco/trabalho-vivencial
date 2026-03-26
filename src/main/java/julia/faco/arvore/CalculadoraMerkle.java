@@ -18,7 +18,7 @@ public class CalculadoraMerkle {
     }
 
     private static String constroiHashRecursivo(List<String> lista, int inicio, int fim) {
-        // 1. Lado inexistente (não aplic a hash para null)
+        // 1. Lado inexistente (não aplica a hash para null)
         if (inicio > fim) {
             return null;
         }
@@ -39,7 +39,7 @@ public class CalculadoraMerkle {
         String hashA = constroiHashRecursivo(lista, inicio, meio - 1);
         String hashB = constroiHashRecursivo(lista, meio + 1, fim);
 
-        // 5. Concatena os hashes reais que existem (ignora nulos)
+        // 5. Concatena os hashes reais que existem (ignora nuConcatena os hashes reais que existem (ignora nulos)
         StringBuilder combinacao = new StringBuilder();
         if (hashA != null) {
             combinacao.append(hashA);
